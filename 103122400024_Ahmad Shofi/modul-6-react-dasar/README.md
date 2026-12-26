@@ -1,16 +1,50 @@
-# React + Vite
+# Tugas 4 — Fundamental React JS (Modul 6)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Implementasi **Modul 6 — React Dasar** menggunakan Vite + React.
 
-Currently, two official plugins are available:
+- **Nama:** Ahmad Shofi
+- **NIM:** 103122400024
+- **Kelas / Mata Kuliah:** PPW (SE-08-01)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Struktur Folder
 
-## React Compiler
+```text
+103122400024_Ahmad Shofi/
+├── README.md
+├── screenshot/
+└── modul-6-react-dasar/
+    └── src/
+        ├── App.jsx
+        ├── index.css
+        ├── main.jsx
+        └── components/
+            ├── Sapaan.jsx
+            ├── CardMahasiswa.jsx
+            ├── Counter.jsx
+            ├── FormNama.jsx
+            └── DaftarMahasiswa.jsx
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Fitur & Komponen
 
-## Expanding the ESLint configuration
+- `Sapaan.jsx` — Functional component dasar.
+- `CardMahasiswa.jsx` — Menampilkan data mahasiswa lewat props (`nama`, `nim`).
+- `Counter.jsx` — State `useState` & event handler (`Tambah`, `Reset`).
+- `FormNama.jsx` — Controlled input dengan `value` dan `onChange`.
+- `DaftarMahasiswa.jsx` — Contoh render list dengan `key` unik.
+- `App.jsx` — Menggabungkan komponen serta form tambah mahasiswa dinamis (dengan validasi input kosong & submit `Enter`).
+- `index.css` — Styling editorial ringan (palet hangat, layout grid responsif).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Cara Menjalankan
+
+```powershell
+cd modul-6-react-dasar
+npm install
+npm run dev
+```
+
+Build produksi:
+
+```powershell
+npm run build
+```

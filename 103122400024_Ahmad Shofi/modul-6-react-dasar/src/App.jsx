@@ -1,122 +1,79 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import Sapaan from "./components/Sapaan";
+import CardMahasiswa from "./components/CardMahasiswa";
+import Counter from "./components/Counter";
+import FormNama from "./components/FormNama";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [daftarMahasiswa, setDaftarMahasiswa] = useState([
+    { id: 1, nama: "Ani", nim: "10121001" },
+  ]);
+  const [namaBaru, setNamaBaru] = useState("");
+  const [nimBaru, setNimBaru] = useState("");
+
+  function tambahMahasiswa(e) {
+    if (e) e.preventDefault();
+
+    const nama = namaBaru.trim();
+    const nim = nimBaru.trim();
+    if (!nama || !nim) return;
+
+    const id =
+      typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+    setDaftarMahasiswa((prev) => [...prev, { id, nama, nim }]);
+    setNamaBaru("");
+    setNimBaru("");
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main className="App">
+      <Sapaan />
 
-      <div className="ticks"></div>
+      <hr />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <section className="panel-grid" aria-label="Latihan State dan Form">
+        <div className="panel">
+          <Counter />
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+        <div className="panel">
+          <FormNama />
         </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <hr />
+
+      <section aria-label="Daftar Mahasiswa">
+        <h2>Daftar Mahasiswa</h2>
+
+        <form className="form-row" onSubmit={tambahMahasiswa}>
+          <input
+            type="text"
+            placeholder="Nama"
+            aria-label="Nama mahasiswa"
+            value={namaBaru}
+            onChange={(e) => setNamaBaru(e.target.value)}
+          />
+          <input
+            type="text"
+            placeholder="NIM"
+            aria-label="NIM mahasiswa"
+            value={nimBaru}
+            onChange={(e) => setNimBaru(e.target.value)}
+          />
+          <button type="submit">Tambah</button>
+        </form>
+
+        <div className="mahasiswa-list">
+          {daftarMahasiswa.map((mhs) => (
+            <CardMahasiswa key={mhs.id} nama={mhs.nama} nim={mhs.nim} />
+          ))}
+        </div>
+      </section>
+    </main>
+  );
 }
 
-export default App
+export default App;
